@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>종이학 호수</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+<main>
+<h1>종이학 호수</h1>
+
+<section id="pick">
+<p class="center">색종이를 옆으로 넘겨서 골라 주세요.</p>
+<div id="papers" tabindex="0"></div>
+<div class="picker">
+<button id="left" aria-label="이전 색종이">‹</button>
+<div><strong id="paperName"></strong><small id="count"></small></div>
+<button id="right" aria-label="다음 색종이">›</button>
+</div>
+<div class="row"><button class="go" id="start">이 종이로 접기</button><button id="toLake">호수 보기</button></div>
+</section>
+
+<section id="fold" hidden>
+<h2 id="title"></h2>
+<p id="desc"></p>
+<svg id="board" viewBox="-200 -235 400 440" aria-label="종이접기 판"></svg>
+<p id="hint" class="center"></p>
+<div id="stick" hidden>
+<div class="row" id="palette"></div>
+<label>학 이름<input id="name" maxlength="12" placeholder="예: 봄이"></label>
+<label>학의 특징<textarea id="trait" maxlength="100" rows="3" placeholder="예: 벚꽃을 좋아하고 수줍음이 많아요"></textarea></label>
+</div>
+<div class="row">
+<button class="go" id="next" hidden>호수에 띄우기</button><button id="undo">스티커 떼기</button><button id="prev">이전 단계</button><button id="quit">종이 바꾸기</button>
+</div>
+</section>
+
+<section id="water" hidden>
+<p class="center">학을 누르면 이름과 특징이 보여요.</p>
+<div class="pond">
+<svg id="lake"></svg>
+<div id="info" hidden aria-live="polite"><h3 id="iName"></h3><p id="iTrait"></p><button id="close">닫기</button></div>
+</div>
+<div class="row"><button class="go" id="again">한 마리 더 접기</button><button id="clear">호수 비우기</button></div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
